@@ -1,5 +1,5 @@
 // Backend config
-const API_URL = "https://senseai-backend.onrender.com"; // replace with your Render backend URL
+const API_URL = "https://senseai-backend-92e5.onrender.com"; // replace with your Render backend URL
 
 // UI refs
 const messagesEl = document.getElementById("messages");
@@ -65,3 +65,4 @@ fileInput.onchange = async (ev)=>{
 
 // Nearby hospitals
 hospitalBtn.onclick = ()=>window.open("https://www.google.com/maps/search/hospitals+near+me","_blank");
+
