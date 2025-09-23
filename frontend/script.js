@@ -52,17 +52,49 @@ textInput.addEventListener("keypress", (e)=>{
   if(e.key==="Enter") sendMessage();
 });
 
-// Upload image
+// -------------------------
+// Teachable Machine Support
+// -------------------------
+let tmModel, tmMaxPredictions;
+
+async function loadModel() {
+  const modelURL = "model/model.json";
+  const metadataURL = "model/metadata.json";
+  tmModel = await tmImage.load(modelURL, metadataURL);
+  tmMaxPredictions = tmModel.getTotalClasses();
+  console.log("✅ Teachable Machine model loaded.");
+}
+loadModel();
+
+// Upload image + classify
 imgBtn.onclick = () => fileInput.click();
+
 fileInput.onchange = async (ev)=>{
-  const file=ev.target.files[0];
+  const file = ev.target.files[0];
   if(!file) return;
-  addImageThumb(URL.createObjectURL(file),"user");
-  // you can connect backend / ML model here if needed
-  addBubble("📷 Image uploaded. (Processing feature coming soon)","bot");
-  fileInput.value=null;
+
+  const imgURL = URL.createObjectURL(file);
+  addImageThumb(imgURL,"user");
+
+  if (!tmModel) {
+    addBubble("⚠️ Model not ready yet. Please wait and try again.","bot");
+    return;
+  }
+
+  const imgElement = document.createElement("img");
+  imgElement.src = imgURL;
+  imgElement.onload = async () => {
+    const prediction = await tmModel.predict(imgElement);
+    let best = prediction[0];
+    prediction.forEach(p => {
+      if (p.probability > best.probability) best = p;
+    });
+
+    addBubble(`📷 I detected: <b>${best.className}</b> (${(best.probability*100).toFixed(1)}%)`, "bot", true);
+  };
+
+  fileInput.value = null;
 };
 
 // Nearby hospitals
 hospitalBtn.onclick = ()=>window.open("https://www.google.com/maps/search/hospitals+near+me","_blank");
-
