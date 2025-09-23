@@ -1,0 +1,119 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: url("background.png") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #1e8ea0, #4caf50);
+  color: white;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+.logo {
+  width: 45px;
+  margin-right: 10px;
+}
+.topbar h1 {
+  font-size: 1.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lang-select {
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+}
+.hospital-btn {
+  background: linear-gradient(90deg, #a8e063, #56ab2f);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* Chat container */
+#chatContainer {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: rgba(255,255,255,0.7); /* watermark feel */
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bubble {
+  padding: 10px 15px;
+  border-radius: 20px;
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.bubble.user {
+  background: #00c853;
+  color: white;
+  align-self: flex-end;
+}
+.bubble.bot {
+  background: #fff;
+  color: black;
+  align-self: flex-start;
+  border: 1px solid #ddd;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background: #e0f2f1;
+}
+
+#textInput {
+  flex: 1;
+  padding: 12px;
+  margin: 0 8px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+.circle-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background: #00c853;
+  color: white;
+}
+.circle-btn:hover {
+  background: #009624;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .topbar h1 { font-size: 1.2rem; }
+  .hospital-btn { padding: 8px 10px; font-size: 0.8rem; }
+}
